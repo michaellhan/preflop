@@ -43,7 +43,7 @@ Parses every range, fails on duplicate hands or frequencies over 100%, and print
 ## Compare with Lizard's solve
 
 ```bash
-~/Desktop/projects/lizard/.venv/bin/python -B scripts/compare-lizard.py ~/Desktop/projects/lizard
+~/Desktop/projects/poker/lizard/.venv/bin/python -B scripts/compare-lizard.py ~/Desktop/projects/poker/lizard
 ```
 
 Scores the raked 6-max charts and Lizard's stored preflop solve against the same published 6-max 100bb solves

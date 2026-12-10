@@ -1,6 +1,6 @@
 """How far our 50-flop samples are from all 1,755 flops, measured on gtosolver's heads-up library.
 
-gtosolver (~/Desktop/projects/gtosolver/.work/hu-lib, read only; files decoded with Lizard's gto/flop_library.py) has
+gtosolver (~/projects/poker/gtosolver/.work/hu-lib, read only; files decoded with Lizard's gto/flop_library.py) has
 every canonical flop solved for the heads-up single-raised pot (SB opens 3bb, BB calls, 97bb behind). For each flop it
 stores each hand's EV at the big blind's first decision. A hand class's value on a flop is the average over its
 combos of the EV of the mix it plays there. Averaged over all flops (each weighted by how many of the 22,100 it stands
@@ -11,7 +11,7 @@ the error, not our exact values.
 It then checks the correction in src/correct.rs (a control variate on each hand's flop equity) against the same
 truth: it writes the library's ranges and per-combo EVs to a temp folder and runs target/release/sample_check on them.
 
-Usage: ~/Desktop/projects/lizard/.venv/bin/python flop_sample_error.py   (after cargo build --release)
+Usage: ~/projects/poker/lizard/.venv/bin/python flop_sample_error.py   (after cargo build --release)
 """
 import json
 import math
@@ -24,9 +24,9 @@ from collections import defaultdict
 
 import numpy as np
 
-LIZARD = os.path.expanduser("~/Desktop/projects/lizard")
-LIB = os.path.expanduser("~/Desktop/projects/gtosolver/.work/hu-lib")
-RANGES = os.path.expanduser("~/Desktop/projects/gtosolver/gto/static/flop_library/{}/ranges.json")
+LIZARD = os.path.expanduser("~/projects/poker/lizard")
+LIB = os.path.expanduser("~/projects/poker/gtosolver/.work/hu-lib")
+RANGES = os.path.expanduser("~/projects/poker/gtosolver/gto/static/flop_library/{}/ranges.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(LIZARD, "solver")]
 from gto import flop_library as FL  # noqa: E402
