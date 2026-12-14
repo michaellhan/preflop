@@ -4,7 +4,8 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$(mktemp -d)"
-gh repo clone michaellhan/michaellhan.github.io "$WORK/site" -- -q --depth 1
+git clone -q --depth 1 --filter=blob:none --sparse https://github.com/michaellhan/michaellhan.github.io.git "$WORK/site"
+git -C "$WORK/site" sparse-checkout set --no-cone /preflop/
 rm -rf "$WORK/site/preflop"
 mkdir -p "$WORK/site/preflop"
 cp -R "$HERE/css" "$HERE/js" "$WORK/site/preflop/"
