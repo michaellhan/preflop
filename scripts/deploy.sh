@@ -21,5 +21,16 @@ cd "$WORK/site"
 git add -A
 if git diff --cached --quiet; then echo "Site already up to date."; exit 0; fi
 git commit -q -m "preflop: deploy $(cd "$HERE" && git rev-parse --short HEAD)"
-git push -q origin main
+# Other projects publish to the same branch. If one wins the race, replay our deploy on its commit.
+for attempt in 1 2 3; do
+  if push_status=$(LC_ALL=C git push --porcelain origin main); then break; fi
+  printf '%s\n' "$push_status" >&2
+  case "$push_status" in
+    *'[rejected] (fetch first)'*|*'[rejected] (non-fast-forward)'*) ;;
+    *) exit 1 ;;
+  esac
+  if [ "$attempt" -eq 3 ]; then exit 1; fi
+  git fetch -q origin main
+  git rebase FETCH_HEAD
+done
 echo "Deployed. GitHub Pages will update https://www.michael-han.com/preflop/ in about a minute."
