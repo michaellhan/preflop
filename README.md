@@ -8,6 +8,19 @@ Live at **https://www.michael-han.com/preflop/**
 - **Range Charts** (`/preflop/ranges/`) — 13x13 reference charts for every position and scenario, split by action frequency.
 - **Rake** setting — no rake (the default) or 5% capped at 0.5bb (the charts' original reference). The no-rake charts are the raked ones shifted by how much a preflop solver widens or tightens each spot without rake (see `scripts/build-norake.py`).
 
+## Quick start
+
+To run the default 100bb heads-up solve on macOS, start at the repository root with Node.js and Rust installed.
+
+```bash
+cd solver
+node export_start.mjs
+cargo build --release
+./run.sh
+```
+
+Follow progress in `solver/runs/hu/log.txt`. To resume an interrupted solve, run `./run.sh` again from `solver/`.
+
 ## Run
 
 Open `index.html` in a browser, or serve the folder:
